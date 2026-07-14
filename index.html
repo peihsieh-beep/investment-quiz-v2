@@ -182,15 +182,27 @@
       text-align:center;
     }
     .result-badge{
-      width:96px;
+      width:min(132px, 42vw);
+      min-width:96px;
       height:96px;
       margin:0 auto 16px;
-      display:grid;
-      place-items:center;
-      font-size:50px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:0;
+      padding:0 10px;
+      font-size:46px;
+      line-height:1;
+      white-space:nowrap;
+      overflow:hidden;
       border-radius:28px;
       background:linear-gradient(145deg,#f5f8ff,#fff7e0);
       border:1px solid var(--line);
+    }
+    .result-badge.double-emoji{
+      width:min(152px, 48vw);
+      font-size:38px;
+      letter-spacing:-4px;
     }
     .result-desc{
       color:var(--muted);
@@ -323,6 +335,14 @@
 
     @media (max-width:600px){
       .card{padding:20px}
+      .result-badge{
+        height:88px;
+        font-size:42px;
+      }
+      .result-badge.double-emoji{
+        width:min(138px, 52vw);
+        font-size:34px;
+      }
       .question{font-size:21px}
       .course-grid{grid-template-columns:1fr}
       .controls{gap:8px}
@@ -852,7 +872,7 @@ function showResult(){
   document.getElementById("resultScreen").classList.remove("hidden");
   const emojiEl = document.getElementById("resultEmoji");
   emojiEl.textContent = emoji;
-  emojiEl.classList.toggle("double-emoji", Array.from(emoji).length > 2);
+  emojiEl.classList.toggle("double-emoji", Array.from(emoji).length > 1);
   document.getElementById("resultTitle").textContent = `你是「${title}」`;
   document.getElementById("resultDesc").textContent = desc;
 
