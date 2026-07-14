@@ -850,7 +850,9 @@ function showResult(){
 
   document.getElementById("quizScreen").classList.add("hidden");
   document.getElementById("resultScreen").classList.remove("hidden");
-  document.getElementById("resultEmoji").textContent = emoji;
+  const emojiEl = document.getElementById("resultEmoji");
+  emojiEl.textContent = emoji;
+  emojiEl.classList.toggle("double-emoji", Array.from(emoji).length > 2);
   document.getElementById("resultTitle").textContent = `你是「${title}」`;
   document.getElementById("resultDesc").textContent = desc;
 
