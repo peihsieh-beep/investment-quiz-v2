@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>投資學習路線測驗</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#172033;
+      --muted:#667085;
+      --line:#e6eaf0;
+      --primary:#2147d9;
+      --primary-soft:#eaf0ff;
+      --accent:#f4b942;
+      --shadow:0 12px 40px rgba(18,38,63,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, #eaf0ff 0, transparent 34%),
+        radial-gradient(circle at bottom right, #fff3d6 0, transparent 30%),
+        var(--bg);
+      min-height:100vh;
+    }
+    .wrap{
+      width:min(760px, calc(100% - 28px));
+      margin:0 auto;
+      padding:32px 0 48px;
+    }
+    .hero{
+      text-align:center;
+      margin-bottom:22px;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#fff;
+      color:var(--primary);
+      font-size:14px;
+      font-weight:700;
+      box-shadow:0 6px 20px rgba(33,71,217,.08);
+      margin-bottom:14px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(30px, 6vw, 48px);
+      line-height:1.15;
+      letter-spacing:-.03em;
+    }
+    .hero p{
+      color:var(--muted);
+      margin:14px auto 0;
+      max-width:580px;
+      line-height:1.75;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(230,234,240,.9);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+    }
+    .progress-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:12px;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .progress{
+      height:10px;
+      background:#eef1f5;
+      border-radius:999px;
+      overflow:hidden;
+      margin-bottom:28px;
+    }
+    .progress > span{
+      display:block;
+      height:100%;
+      width:10%;
+      background:linear-gradient(90deg, var(--primary), #6e8cff);
+      border-radius:999px;
+      transition:width .25s ease;
+    }
+    .question{
+      font-size:24px;
+      line-height:1.5;
+      margin:0 0 20px;
+      letter-spacing:-.01em;
+    }
+    .answers{
+      display:grid;
+      gap:12px;
+    }
+    .answer{
+      border:1.5px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:16px 18px;
+      font-size:16px;
+      line-height:1.6;
+      text-align:left;
+      cursor:pointer;
+      transition:.18s ease;
+      color:var(--text);
+    }
+    .answer:hover{
+      border-color:#9fb2ff;
+      background:#f8faff;
+      transform:translateY(-1px);
+    }
+    .answer.selected{
+      border-color:var(--primary);
+      background:var(--primary-soft);
+      box-shadow:0 0 0 3px rgba(33,71,217,.08);
+    }
+    .controls{
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      margin-top:24px;
+    }
+    button{
+      font:inherit;
+    }
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:13px 18px;
+      cursor:pointer;
+      font-weight:800;
+      transition:.18s ease;
+    }
+    .btn-secondary{
+      background:#eef1f5;
+      color:#344054;
+    }
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+      margin-left:auto;
+    }
+    .btn:disabled{
+      opacity:.4;
+      cursor:not-allowed;
+    }
+    .btn:not(:disabled):hover{
+      transform:translateY(-1px);
+    }
+    .hidden{display:none !important}
+    .start{
+      text-align:center;
+      padding:40px 30px;
+    }
+    .start .icons{
+      font-size:42px;
+      letter-spacing:8px;
+      margin-bottom:12px;
+    }
+    .start h2,.result h2{
+      font-size:30px;
+      margin:0 0 12px;
+    }
+    .start p{
+      color:var(--muted);
+      line-height:1.7;
+      margin:0 auto 24px;
+      max-width:520px;
+    }
+    .result{
+      text-align:center;
+    }
+    .result-badge{
+      width:96px;
+      height:96px;
+      margin:0 auto 16px;
+      display:grid;
+      place-items:center;
+      font-size:50px;
+      border-radius:28px;
+      background:linear-gradient(145deg,#f5f8ff,#fff7e0);
+      border:1px solid var(--line);
+    }
+    .result-desc{
+      color:var(--muted);
+      max-width:600px;
+      margin:0 auto 22px;
+      line-height:1.8;
+    }
+    .section{
+      text-align:left;
+      background:#f8faff;
+      border:1px solid #e3eaff;
+      padding:18px;
+      border-radius:16px;
+      margin-top:16px;
+    }
+    .section h3{
+      margin:0 0 12px;
+      font-size:17px;
+    }
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+    }
+    .tag{
+      padding:9px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      font-size:14px;
+      font-weight:700;
+    }
+    .note{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:18px;
+      line-height:1.6;
+    }
+
+    .recommend-title{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .recommend-title h3{margin:0;font-size:20px}
+    .recommend-title span{font-size:13px;color:var(--muted)}
+    .course-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      margin-top:14px;
+      text-align:left;
+    }
+    .course-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+      transition:.2s ease;
+    }
+    .course-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 28px rgba(18,38,63,.10);
+    }
+    .course-cover{
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+      background:#eef1f5;
+      display:block;
+    }
+    .course-body{
+      padding:15px;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+    .course-title{
+      font-weight:850;
+      line-height:1.45;
+      font-size:16px;
+      margin:0 0 8px;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .course-desc{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .course-categories{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-bottom:10px;
+    }
+    .course-category{
+      font-size:12px;
+      font-weight:750;
+      color:var(--primary);
+      background:var(--primary-soft);
+      padding:5px 8px;
+      border-radius:999px;
+    }
+    .course-link{
+      margin-top:auto;
+      padding-top:14px;
+      color:#fff;
+      background:var(--primary);
+      border-radius:11px;
+      display:block;
+      padding:10px 12px;
+      text-align:center;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:800;
+    }
+
+    @media (max-width:600px){
+      .card{padding:20px}
+      .question{font-size:21px}
+      .course-grid{grid-template-columns:1fr}
+      .controls{gap:8px}
+      .btn{padding:12px 14px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">PPA 投資人格測驗</div>
+      <h1>你的投資學習路線是哪一型？</h1>
+      <p>用 10 個情境題，測出你的主要投資人格，並找出最適合你的財經專欄。</p>
+    </header>
+
+    <section id="startScreen" class="card start">
+      <div class="icons">🌱 📈 🔥 ⚡</div>
+      <h2>準備好開始了嗎？</h2>
+      <p>沒有標準答案，請選最接近你真實反應的選項。完成後會看到人格結果與課程推薦。</p>
+      <button class="btn btn-primary" onclick="startQuiz()">開始測驗</button>
+    </section>
+
+    <section id="quizScreen" class="card hidden">
+      <div class="progress-head">
+        <span id="counter">第 1 題，共 10 題</span>
+        <span id="percent">10%</span>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <h2 id="questionText" class="question"></h2>
+      <div id="answers" class="answers"></div>
+      <div class="controls">
+        <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">上一題</button>
+        <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()" disabled>下一題</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card result hidden">
+      <div id="resultEmoji" class="result-badge">📈</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultDesc" class="result-desc"></p>
+
+      <div class="section">
+        <h3>最適合你的課程分類</h3>
+        <div id="courseTags" class="tags"></div>
+      </div>
+
+      <div class="section">
+        <div class="recommend-title">
+          <h3>為你推薦的投資專欄</h3>
+          <span>依你的回答即時計算</span>
+        </div>
+        <div id="courseGrid" class="course-grid"></div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:22px" onclick="restartQuiz()">再玩一次</button>
+    </section>
+  </main>
+
+<script>
+const courses = [
+  {
+    "title": "權證小哥的交易筆記本",
+    "categories": [
+      "籌碼分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project_introduce_square/20201005/F9164A8A731A39E2B269E6F6FF183C9E/5f7a8edb14358F9164A8A731A39E2B269E6F6FF183C9E20201005111123.jpg",
+    "url": "https://www.pressplay.cc/project/ED4E52D5B7157BF2E7BE3267FCE16238/about",
+    "description": "從籌碼變化與市場資金動向切入，協助你掌握主力布局與交易節奏，建立更有依據的進出場判斷。"
+  },
+  {
+    "title": "Wantgo旺大財經筆記-股市教學基地",
+    "categories": [
+      "產業分析",
+      "總體經濟"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/590FCE5CECE6FCC83C7356C0B098C32D/project_image_square/20210203/ACD59AC66CC158620388464C0F4A7FA9/6019d499945aeACD59AC66CC158620388464C0F4A7FA920210203063921.png",
+    "url": "https://www.pressplay.cc/project/590FCE5CECE6FCC83C7356C0B098C32D/about",
+    "description": "結合產業趨勢與總體經濟觀察，帶你看懂市場背後的驅動因素，建立更完整的投資視野。"
+  },
+  {
+    "title": "小朋友學投資｜台美股提款清單：帶你真正看懂主流",
+    "categories": [
+      "產業分析",
+      "盤勢分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/E0650DB99E64B4F80050F1C17A974BC3/project_image_square/20251223/DEF45A33F6890A20B21142788E70304F/694a2889595a9DEF45A33F6890A20B21142788E70304F20251223132841.png",
+    "url": "https://www.pressplay.cc/project/E0650DB99E64B4F80050F1C17A974BC3/about",
+    "description": "聚焦台美股熱門產業與市場主流，協助你掌握資金方向，找到值得持續追蹤的投資機會。"
+  },
+  {
+    "title": "給通勤族的飆股報告書 - 點石成金 飆股輕鬆入袋",
+    "categories": [
+      "盤勢分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/347C51645A9ACC61B0887301C9814177/project_image_square/20240725/E2CBDAF05DB4FD5F5E712F45C7A021B5/66a21b8643634E2CBDAF05DB4FD5F5E712F45C7A021B520240725173150.jpg",
+    "url": "https://www.pressplay.cc/project/347C51645A9ACC61B0887301C9814177/about",
+    "description": "用精簡易讀的方式整理盤勢與強勢標的，適合想利用零碎時間快速掌握市場機會的投資人。"
+  },
+  {
+    "title": "股市同學會-肌肉書僮：選股邏輯、投資觀念 / 用肌肉記憶學習投資",
+    "categories": [
+      "產業分析",
+      "技術分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/094811103C1EB49711DDD51AEB0DAAAC/project_image_square/20220715/5D59169F04CF40D29246E24D6CC02F44/62d13b02c94205D59169F04CF40D29246E24D6CC02F4420220715180138.png",
+    "url": "https://www.pressplay.cc/project/094811103C1EB49711DDD51AEB0DAAAC/about",
+    "description": "從產業邏輯到技術判讀，帶你反覆練習選股思維，逐步建立能實際運用的投資方法。"
+  },
+  {
+    "title": "無聊詹 技籌選股班－技籌邏輯與觀念教學",
+    "categories": [
+      "籌碼分析",
+      "技術分析"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/F3F6A774647169B95C1E2C6B613BCDC3/project_image_square/20241211/793CFDA27A7C1DD22035EF2771EA1D49/6758fc8198e5d793CFDA27A7C1DD22035EF2771EA1D4920241211104417.jpg",
+    "url": "https://www.pressplay.cc/project/3752FA4AE4D7B84E1090BD5AF21A833B/about",
+    "description": "結合技術面與籌碼面，拆解選股與進出場邏輯，幫助你建立更清楚的交易判斷框架。"
+  },
+  {
+    "title": "誠實價量｜培養成功投資思維",
+    "categories": [
+      "其他投資理財學習",
+      "技術分析"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/3752FA4AE4D7B84E1090BD5AF21A833B/project_image_square/20241208/75F5ABEC0405AEC4825F433863146437/6755907460f6775F5ABEC0405AEC4825F43386314643720241208202628.jpg",
+    "url": "https://www.pressplay.cc/project/486FF42F3707EF327074AC136F3CA819/about",
+    "description": "從價量變化與投資觀念出發，協助你理解市場訊號，培養更穩定且有紀律的投資思維。"
+  },
+  {
+    "title": "趨勢題材+族群金流+籌碼筆記=交易思維",
+    "categories": [
+      "盤勢分析",
+      "當沖"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/486FF42F3707EF327074AC136F3CA819/project_image_square/20240308/1CF1BEB2674D8626E922996F1A33E3C3/65eaabc19eccb1CF1BEB2674D8626E922996F1A33E3C320240308141009.png",
+    "url": "https://www.pressplay.cc/project/8577FEDCFBCCBD212F57CA4D32E54820/about",
+    "description": "整合趨勢題材、族群輪動與短線資金流向，幫助你快速掌握盤面重點與交易機會。"
+  },
+  {
+    "title": "投資癮交易世界 | 找到屬於自己的投資遊戲",
+    "categories": [
+      "產業分析",
+      "籌碼分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project_introduce_square/20201118/051AEC05570A1DBB7711918B7214284D/5fb470a3ec06d051AEC05570A1DBB7711918B7214284D20201118085355.jpg",
+    "url": "https://www.pressplay.cc/project/D55998EF82FC40F5E5DF852893BD639B/about",
+    "description": "從產業研究與籌碼觀察出發，帶你理解市場運作方式，逐步找到適合自己的投資節奏。"
+  },
+  {
+    "title": "台股開麥拉-從0到1的高手養成術",
+    "categories": [
+      "籌碼分析",
+      "技術分析"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/12A4DC1627209BE5206F3D0B082D4208/project_image_square/20231101/BEFF90BE55236C148DA7331FD261ACB5/6541c13eb7b45BEFF90BE55236C148DA7331FD261ACB520231101110846.png",
+    "url": "https://www.pressplay.cc/project/12A4DC1627209BE5206F3D0B082D4208/about",
+    "description": "從基礎觀念一路延伸到技術與籌碼分析，適合想系統化建立台股實戰能力的投資人。"
+  },
+  {
+    "title": "Frankの股市筆記｜現股、權證、台指期",
+    "categories": [
+      "技術分析",
+      "期貨選擇權"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/80B62BC940D0E2C916375E88EED5F2E0/project_image_square/20240125/7591AF697688844B0721DF11E6AA34D9/65b2246c91c357591AF697688844B0721DF11E6AA34D920240125170548.png",
+    "url": "https://www.pressplay.cc/project/80B62BC940D0E2C916375E88EED5F2E0/about",
+    "description": "涵蓋現股、權證與台指期操作，結合技術分析與交易策略，協助你掌握不同工具的實戰應用。"
+  },
+  {
+    "title": "籌碼小宇｜掌握大戶偷偷布局的關鍵籌碼",
+    "categories": [
+      "籌碼分析",
+      "技術分析"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/B1519C9EA65F5B32C83763DAD1E19759/project_image_square/20241016/B8EF32BAA4F378E25F86559BBED65C71/670fa3b9459f1B8EF32BAA4F378E25F86559BBED65C7120241016193001.png",
+    "url": "https://www.pressplay.cc/project/B1519C9EA65F5B32C83763DAD1E19759/about",
+    "description": "追蹤大戶與法人資金動向，搭配技術面判讀，幫助你提早發現市場布局與轉折訊號。"
+  },
+  {
+    "title": "畢德歐夫美股投資與全球專業導航",
+    "categories": [
+      "美股投資"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project_introduce_square/20201005/F9164A8A731A39E2B269E6F6FF183C9E/5f7a94534688eF9164A8A731A39E2B269E6F6FF183C9E20201005113443.jpg",
+    "url": "https://www.pressplay.cc/project/4A3C1480068391B8573BD8DD9E0042AC/about",
+    "description": "從全球市場與美股趨勢出發，整理重要產業與投資觀點，協助你掌握海外市場機會。"
+  },
+  {
+    "title": "股魚偷偷挖 - 潛力股機密筆記",
+    "categories": [
+      "ETF",
+      "價值投資"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/270DA7E7A870EDAE6D452EE929843CB3/project_image_square/20230501/1E922AC8D01AD10ECED2859ADAFC416C/644f964942c4f1E922AC8D01AD10ECED2859ADAFC416C20230501183657.png",
+    "url": "https://www.pressplay.cc/project/270DA7E7A870EDAE6D452EE929843CB3/about",
+    "description": "結合價值投資與資產配置觀念，挖掘具備長期潛力的標的，適合重視基本面與穩健累積的投資人。"
+  },
+  {
+    "title": "麥克連的籌碼交易視鏡",
+    "categories": [
+      "盤勢分析",
+      "籌碼分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/0454B6DBF7DDE84F91AADE2A7C8D6856/project_image_square/20210608/BEFF90BE55236C148DA7331FD261ACB5/60bed579e41c2BEFF90BE55236C148DA7331FD261ACB520210608102705.png",
+    "url": "https://www.pressplay.cc/project/0454B6DBF7DDE84F91AADE2A7C8D6856/about",
+    "description": "透過籌碼變化與盤勢觀察，掌握市場資金流向，協助你提升選股與交易時機的判斷力。"
+  },
+  {
+    "title": "85克日內波籌碼當沖",
+    "categories": [
+      "當沖"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/1002F3D338218A43A3A65E8D2A80376F/project_image_square/20230228/F469EBEBAA2B2CD38847F877A866BA71/63fdd18f655d3F469EBEBAA2B2CD38847F877A866BA7120230228180359.png",
+    "url": "https://www.pressplay.cc/project/1002F3D338218A43A3A65E8D2A80376F/about",
+    "description": "聚焦日內波動與籌碼變化，提供當沖交易的觀察方法，適合希望掌握短線節奏的投資人。"
+  },
+  {
+    "title": "沛沛從股製金 - 波段淘金術",
+    "categories": [
+      "產業分析",
+      "盤勢分析"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/49BA88F830DE1F56C942E6FBF49951F1/project_image_square/20260517/9D6EEB5AA716228D5052EDC9AA348D76/6a08b1622408f9D6EEB5AA716228D5052EDC9AA348D7620260517020314.png",
+    "url": "https://www.pressplay.cc/project/49BA88F830DE1F56C942E6FBF49951F1/about",
+    "description": "結合產業趨勢與盤勢判讀，尋找適合波段操作的市場機會，建立更有節奏的選股方法。"
+  },
+  {
+    "title": "林家洋：K線軌跡",
+    "categories": [
+      "技術分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project_introduce_square/20201005/F9164A8A731A39E2B269E6F6FF183C9E/5f7a915156fabF9164A8A731A39E2B269E6F6FF183C9E20201005112153.jpg",
+    "url": "https://www.pressplay.cc/project/5B179790E0104DF331354D7DCFAB57AE/about",
+    "description": "從 K 線與價格軌跡理解市場行為，帶你建立技術分析基礎，提升進出場判斷能力。"
+  },
+  {
+    "title": "掌握趨勢 抓住獲利",
+    "categories": [
+      "盤勢分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/AAB69B7A7926FC89877D8774F19E3B1D/project_image_square/20210226/BEFF90BE55236C148DA7331FD261ACB5/6038aba323500BEFF90BE55236C148DA7331FD261ACB520210226160451.png",
+    "url": "https://www.pressplay.cc/project/AAB69B7A7926FC89877D8774F19E3B1D/about",
+    "description": "聚焦市場趨勢與盤勢方向，協助你抓住行情重點，建立順勢而為的投資策略。"
+  },
+  {
+    "title": "淡定看台指-籌碼學",
+    "categories": [
+      "盤勢分析",
+      "籌碼分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/391E604492CAABC345DC03B2B0FE332F/project_image/20210905/F4B331212C3898BA56858F86BB7F898A/61345925413c8F4B331212C3898BA56858F86BB7F898A20210905134405.png",
+    "url": "https://www.pressplay.cc/project/391E604492CAABC345DC03B2B0FE332F/about",
+    "description": "透過台指與籌碼資料觀察市場多空變化，幫助你更冷靜地掌握盤勢方向與關鍵訊號。"
+  },
+  {
+    "title": "股市小黑：專挑聽話好股票，分散佈局，安心獲利。",
+    "categories": [
+      "盤勢分析",
+      "價值投資"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/06C118B16D26DA790E71D7F09501FCC3/project_image_square/20260601/CDFBC712A51E3F3E8190CE8C5D365E4E/6a1d4c28dc863CDFBC712A51E3F3E8190CE8C5D365E4E20260601170856.png",
+    "url": "https://www.pressplay.cc/project/06C118B16D26DA790E71D7F09501FCC3/about",
+    "description": "結合價值選股與分散布局，尋找具備穩定條件的好公司，適合重視風險與長期累積的投資人。"
+  },
+  {
+    "title": "柴寶窩 - 柴克台股實戰",
+    "categories": [
+      "盤勢分析",
+      "技術分析"
+    ],
+    "image": "https://static.pressplay.cc/static/uploads/project/8DBABB0CCF0952965418D0C18EE15B6F/project_image_square/20241118/8FB7A4CF3A725EF02ACAA7B149B71D40/673b0da61194a8FB7A4CF3A725EF02ACAA7B149B71D4020241118174926.jpg",
+    "url": "https://www.pressplay.cc/project/8DBABB0CCF0952965418D0C18EE15B6F/about",
+    "description": "從盤勢到技術分析，拆解台股實戰操作與市場節奏，幫助你提升選股與進出場能力。"
+  },
+  {
+    "title": "王伯達觀點 | 你的總體經濟顧問",
+    "categories": [
+      "ETF",
+      "總體經濟"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project_introduce_square/20201005/F9164A8A731A39E2B269E6F6FF183C9E/5f7a8f6659d22F9164A8A731A39E2B269E6F6FF183C9E20201005111342.jpg",
+    "url": "https://www.pressplay.cc/project/8D293258ED2B35E88A11601ED83B5675/about",
+    "description": "從總體經濟、利率與市場趨勢出發，協助你理解大環境變化，做出更有依據的資產配置決策。"
+  },
+  {
+    "title": "【丹尼波段研究社】| 股市●總經●產業●教學秘笈",
+    "categories": [
+      "技術分析",
+      "價值投資"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/4EA0B4A23172AF541FA360255DA10FD4/project_image_square/20260526/AD1757A1DD49F8FDF52DF75D1C6E3D69/6a156ec77669cAD1757A1DD49F8FDF52DF75D1C6E3D6920260526175831.png",
+    "url": "https://www.pressplay.cc/project/4EA0B4A23172AF541FA360255DA10FD4/about",
+    "description": "整合技術分析、產業趨勢與基本面觀察，提供波段選股與市場判讀的完整學習架構。"
+  },
+  {
+    "title": "美股投資學-高速成長與穩健收息",
+    "categories": [
+      "美股投資",
+      "ETF"
+    ],
+    "image": "https://www.pressplay.cc/static/uploads/project/FC7BD1F5522F909AFDA08A4198393B1B/project_image_square/20260601/CDFBC712A51E3F3E8190CE8C5D365E4E/6a1d40dc4010aCDFBC712A51E3F3E8190CE8C5D365E4E20260601162044.png",
+    "url": "https://www.pressplay.cc/project/FC7BD1F5522F909AFDA08A4198393B1B/about",
+    "description": "同時關注美股成長機會與穩健收息策略，適合想兼顧資本增值與長期現金流的投資人。"
+  }
+];
+
+const questions = [
+  {
+    q:"朋友突然在群組裡說：「這支股票明天一定會噴！」你第一個反應是？",
+    options:[
+      {t:"先搞懂這家公司到底在做什麼", p:"A", tags:["所有投資理財","價值投資"]},
+      {t:"想想買進後會不會讓自己的配置失衡", p:"B", tags:["ETF","價值投資"]},
+      {t:"馬上查財報、產業趨勢和消息來源", p:"C", tags:["產業分析","美股投資"]},
+      {t:"打開線圖和籌碼，看看現在還能不能進場", p:"D", tags:["技術分析","籌碼分析"]}
+    ]
+  },
+  {
+    q:"如果突然多了一筆 20 萬元的獎金，你最可能怎麼處理？",
+    options:[
+      {t:"先了解不同投資工具，再決定怎麼開始", p:"A", tags:["所有投資理財","其他投資理財"]},
+      {t:"分批投入 ETF 或不同類型的資產", p:"B", tags:["ETF","房地產"]},
+      {t:"挑幾間看好的公司，深入研究後投入", p:"C", tags:["價值投資","產業分析"]},
+      {t:"保留資金，等待適合的行情與進場位置", p:"D", tags:["盤勢分析","技術分析"]}
+    ]
+  },
+  {
+    q:"你關注很久的股票突然一天大漲 10%，你會怎麼做？",
+    options:[
+      {t:"很想追，但又怕買在最高點", p:"A", tags:["所有投資理財","盤勢分析"]},
+      {t:"不在原本計畫裡，就先觀察", p:"B", tags:["ETF","價值投資"]},
+      {t:"研究上漲原因能不能支撐長期成長", p:"C", tags:["產業分析","美股投資"]},
+      {t:"觀察量價和籌碼，尋找短線切入機會", p:"D", tags:["籌碼分析","當沖"]}
+    ]
+  },
+  {
+    q:"如果投資是一趟旅行，你比較像哪一種旅伴？",
+    options:[
+      {t:"先看新手攻略，弄懂交通和基本注意事項", p:"A", tags:["所有投資理財","其他投資理財"]},
+      {t:"預算、行程和備案都先安排好", p:"B", tags:["ETF","房地產"]},
+      {t:"深入研究當地特色，尋找別人沒發現的景點", p:"C", tags:["產業分析","價值投資"]},
+      {t:"到現場看情況，隨時依熱門程度調整行程", p:"D", tags:["盤勢分析","技術分析"]}
+    ]
+  },
+  {
+    q:"市場突然大跌時，你最想先知道什麼？",
+    options:[
+      {t:"這次到底發生了什麼，可以先用白話解釋嗎？", p:"A", tags:["所有投資理財","盤勢分析"]},
+      {t:"這次波動會不會影響我的長期配置？", p:"B", tags:["ETF","總體經濟"]},
+      {t:"哪些產業或公司可能因此出現投資機會？", p:"C", tags:["產業分析","價值投資"]},
+      {t:"接下來有哪些關鍵價位和進出場訊號？", p:"D", tags:["技術分析","盤勢分析"]}
+    ]
+  },
+  {
+    q:"你買進的股票跌了 20%，晚上躺在床上最可能想什麼？",
+    options:[
+      {t:"「我是不是一開始就買錯了？」", p:"A", tags:["所有投資理財","其他投資理財"]},
+      {t:"「這次下跌有沒有超出我原本能承受的風險？」", p:"B", tags:["ETF","價值投資"]},
+      {t:"「公司的基本面和成長邏輯有沒有改變？」", p:"C", tags:["價值投資","產業分析"]},
+      {t:"「明天到哪個價位要減碼或停損？」", p:"D", tags:["技術分析","當沖"]}
+    ]
+  },
+  {
+    q:"打開一篇投資內容時，你最希望看到什麼？",
+    options:[
+      {t:"用簡單方式告訴我這件事到底在講什麼", p:"A", tags:["所有投資理財","其他投資理財"]},
+      {t:"這件事對長期投資和風險有什麼影響", p:"B", tags:["ETF","總體經濟"]},
+      {t:"背後有哪些值得研究的公司和產業", p:"C", tags:["產業分析","美股投資"]},
+      {t:"現在的盤勢、關鍵價位和操作策略", p:"D", tags:["盤勢分析","技術分析"]}
+    ]
+  },
+  {
+    q:"下面哪一個主題最讓你想立刻點進去看？",
+    options:[
+      {t:"新手如何建立第一筆投資", p:"A", tags:["所有投資理財","ETF"]},
+      {t:"如何用 ETF 或房地產穩定累積資產", p:"B", tags:["ETF","房地產"]},
+      {t:"美股、產業趨勢與價值選股機會", p:"C", tags:["美股投資","產業分析","價值投資"]},
+      {t:"技術、籌碼、當沖與波段操作策略", p:"D", tags:["技術分析","籌碼分析","當沖"]}
+    ]
+  },
+  {
+    q:"如果每週只能收到一份投資內容，你最希望它幫你做到什麼？",
+    options:[
+      {t:"幫我把複雜觀念講懂，知道第一步怎麼開始", p:"A", tags:["所有投資理財","其他投資理財"]},
+      {t:"幫我建立一套不需要每天盯盤的方法", p:"B", tags:["ETF","價值投資"]},
+      {t:"幫我找到值得深入研究的公司與產業", p:"C", tags:["產業分析","美股投資"]},
+      {t:"幫我快速掌握行情、進出場時機與市場節奏", p:"D", tags:["盤勢分析","技術分析"]}
+    ]
+  },
+  {
+    q:"哪一堂課最讓你想立刻報名？",
+    options:[
+      {t:"投資新手村：從零開始看懂股票、ETF 與市場", p:"A", tags:["所有投資理財","ETF"]},
+      {t:"長期資產養成：ETF、價值投資與退休配置", p:"B", tags:["ETF","價值投資"]},
+      {t:"成長機會研究室：美股、產業分析與總體經濟", p:"C", tags:["美股投資","產業分析","總體經濟"]},
+      {t:"市場實戰訓練班：技術、籌碼、當沖與期權策略", p:"D", tags:["技術分析","籌碼分析","當沖","期貨選擇權"]}
+    ]
+  }
+];
+
+const personas = {
+  A:{emoji:"🌱", name:"投資起步型", desc:"你重視的是先把觀念弄懂，再慢慢開始行動。比起追逐熱門標的，你更需要清楚、白話、有步驟的學習內容。"},
+  B:{emoji:"📈", name:"穩健布局型", desc:"你偏好能長期執行的投資方法，重視風險、配置與紀律。你不一定每天盯盤，但希望資產可以穩定累積。"},
+  C:{emoji:"🔥", name:"成長研究型", desc:"你願意花時間研究公司、產業與趨勢，並接受一定程度的波動，換取更高的成長機會。"},
+  D:{emoji:"⚡", name:"市場實戰型", desc:"你在意市場節奏、價格變化與操作時機，希望內容能直接幫助你判斷盤勢與進出場策略。"}
+};
+
+const mixedNames = {
+  "AB":"謹慎學習型","AC":"潛力研究型","AD":"行動探索型",
+  "BC":"成長配置型","BD":"策略操作型","CD":"積極實戰型"
+};
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+
+
+function escapeHtml(value){
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+function escapeAttribute(value){ return escapeHtml(value); }
+
+function startQuiz(){
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById("counter").textContent = `第 ${current+1} 題，共 ${questions.length} 題`;
+  const pct = Math.round(((current+1)/questions.length)*100);
+  document.getElementById("percent").textContent = pct + "%";
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("questionText").textContent = q.q;
+
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+  q.options.forEach((opt, idx)=>{
+    const btn = document.createElement("button");
+    btn.className = "answer" + (answers[current] === idx ? " selected" : "");
+    btn.textContent = opt.t;
+    btn.onclick = ()=>selectAnswer(idx);
+    box.appendChild(btn);
+  });
+
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").disabled = answers[current] === null;
+  document.getElementById("nextBtn").textContent = current === questions.length-1 ? "看結果" : "下一題";
+}
+function selectAnswer(idx){
+  answers[current] = idx;
+  renderQuestion();
+}
+function prevQuestion(){
+  if(current>0){ current--; renderQuestion(); }
+}
+function nextQuestion(){
+  if(answers[current] === null) return;
+  if(current < questions.length-1){
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+function calculate(){
+  const ps = {A:0,B:0,C:0,D:0};
+  const tags = {};
+  answers.forEach((ans, i)=>{
+    const opt = questions[i].options[ans];
+    ps[opt.p] += 2;
+    opt.tags.forEach((tag, idx)=>{
+      tags[tag] = (tags[tag] || 0) + (idx===0 ? 2 : 1);
+    });
+  });
+  return {ps,tags};
+}
+function showResult(){
+  const {ps,tags} = calculate();
+  const ranked = Object.entries(ps).sort((a,b)=>b[1]-a[1]);
+  const first = ranked[0], second = ranked[1];
+  let title, emoji, desc;
+
+  if(first[1] - second[1] <= 2){
+    const code = [first[0],second[0]].sort().join("");
+    title = mixedNames[code] || `${personas[first[0]].name} × ${personas[second[0]].name}`;
+    emoji = personas[first[0]].emoji + personas[second[0]].emoji;
+    desc = `你同時帶有「${personas[first[0]].name}」與「${personas[second[0]].name}」特質。${personas[first[0]].desc}`;
+  }else{
+    title = personas[first[0]].name;
+    emoji = personas[first[0]].emoji;
+    desc = personas[first[0]].desc;
+  }
+
+  let courseRank = Object.entries(tags).sort((a,b)=>b[1]-a[1]);
+
+  // 新手保護：A最高時，不讓當沖／期權直接成為前兩名
+  if(first[0] === "A"){
+    const risky = ["當沖","期貨選擇權"];
+    courseRank = courseRank.sort((a,b)=>{
+      const ar = risky.includes(a[0]) ? 1 : 0;
+      const br = risky.includes(b[0]) ? 1 : 0;
+      if(ar !== br) return ar-br;
+      return b[1]-a[1];
+    });
+  }
+
+  const topCourses = courseRank.slice(0,4);
+
+  // 依分類分數計算每個專欄的符合程度
+  const recommended = courses
+    .map((course, index) => {
+      const matched = course.categories
+        .map(category => ({category, score: tags[category] || 0}))
+        .filter(item => item.score > 0)
+        .sort((a,b) => b.score - a.score);
+      const score = matched.reduce((sum, item, idx) => sum + item.score * (idx === 0 ? 2 : 1), 0);
+      return {...course, score, matched, index};
+    })
+    .sort((a,b) => b.score - a.score || b.matched.length - a.matched.length || a.index - b.index)
+    .slice(0,4);
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("resultEmoji").textContent = emoji;
+  document.getElementById("resultTitle").textContent = `你是「${title}」`;
+  document.getElementById("resultDesc").textContent = desc;
+
+  const tagBox = document.getElementById("courseTags");
+  tagBox.innerHTML = "";
+  topCourses.forEach(([name])=>{
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = name;
+    tagBox.appendChild(span);
+  });
+
+  const courseBox = document.getElementById("courseGrid");
+  courseBox.innerHTML = "";
+  recommended.forEach(course => {
+    const card = document.createElement("article");
+    card.className = "course-card";
+
+    const labels = course.categories
+      .map(category => `<span class="course-category">${escapeHtml(category)}</span>`)
+      .join("");
+
+    card.innerHTML = `
+      <img class="course-cover" src="${escapeAttribute(course.image)}" alt="${escapeAttribute(course.title)}封面"
+           onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef1f5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23667085%22 font-size=%2230%22%3E專欄封面%3C/text%3E%3C/svg%3E'">
+      <div class="course-body">
+        <div class="course-categories">${labels}</div>
+        <h4 class="course-title">${escapeHtml(course.title)}</h4>
+        <p class="course-desc">${escapeHtml(course.description)}</p>
+        <a class="course-link" href="${escapeAttribute(course.url)}" target="_blank" rel="noopener noreferrer">查看專欄</a>
+      </div>`;
+    courseBox.appendChild(card);
+  });
+}
+function restartQuiz(){
+  current = 0;
+  answers = Array(questions.length).fill(null);
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
